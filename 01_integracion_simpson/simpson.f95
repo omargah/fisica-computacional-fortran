@@ -17,7 +17,7 @@ program Simpson
   read *, filename
   
   ! Abrir el archivo
-  open(unit=unit, file=trim(filename), status='old', action='read', iostat=io_status)
+  open(newunit=unit, file=trim(filename), status='old', action='read', iostat=io_status)
   
   ! Verificar si se abrió correctamente el archivo
   if (io_status /= 0) then
@@ -45,8 +45,9 @@ program Simpson
     area = area + (x(i+2) - x(i)) * (y(i) + 4.0*y(i+1) + y(i+2)) / 6.0
   end do
   
-  ! Si el número de puntos es impar, aplicar la regla del trapecio para el último intervalo
-  if (mod(num_points, 2) /= 0) then
+  ! Si el número de intervalos (num_points - 1) es impar, es decir, si num_points es par,
+  ! aplicar la regla del trapecio para el último intervalo
+  if (mod(num_points, 2) == 0) then
     area = area + (x(num_points) - x(num_points-1)) * (y(num_points-1) + y(num_points)) / 2.0
   end if
   
